@@ -1,0 +1,33 @@
+version: '3'
+services:
+
+  dataease:
+    image: registry.cn-qingdao.aliyuncs.com/dataease/dataease:v2.10.15
+    stop_signal: SIGTERM
+    stop_grace_period: 15s
+    container_name: dataease
+    ports:
+      - 8100:8100
+    environment:
+      - DE_MYSQL_HOST=DE_MYSQL_HOST
+      - DE_MYSQL_PORT=3306
+      - DE_MYSQL_DB=dataease
+      - DE_MYSQL_PARAMS=autoReconnect=false&useUnicode=true&characterEncoding=UTF-8&characterSetResults=UTF-8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true
+      - DE_MYSQL_USER=root
+      - DE_MYSQL_PASSWORD=dataease
+    volumes:
+      - ./dataease/conf/application.yml:/opt/apps/config/application.yml
+      - ./dataease/logs:/opt/logs
+      - ./dataease/cache:/opt/cache
+      - ./dataease/data/geo:/opt/data/geo
+      - ./dataease/data/static-resource:/opt/data/static-resource
+      - ./dataease/data/appearance:/opt/data/appearance
+      - ./dataease/data/exportData:/opt/data/exportData
+      - ./dataease/data/plugin:/opt/data/plugin
+      - ./dataease/data/font:/opt/data/font
+      - ./dataease/data/i18n:/opt/data/i18n
+    networks:
+      - dataease-network
+
+networks:
+  dataease-network:
